@@ -42,10 +42,12 @@ if st.button("Submit"):
     Abbreviations:
     {', '.join(sorted(candidates))}
 
+    Document:
+    {context}
     """
 
     response = client.models.generate_content(
-        model="gemini-2.0-flash",
+        model="gemini-3.8-flash",
         contents=prompt
     )
     st.subheader("Abbreviation Index")
