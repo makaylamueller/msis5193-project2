@@ -47,7 +47,7 @@ if st.button("Submit"):
     """
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model="gemma-4-26b-a4b-it",
         contents=prompt
     )
     st.subheader("Abbreviation Index")
