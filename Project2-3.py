@@ -5,6 +5,7 @@ import re
 
 st.title("Abbreviation Index Generator")
 
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 file = st.file_uploader(
     "Upload article(s)",
@@ -43,18 +44,9 @@ if st.button("Submit"):
 
     """
 
-    response = ollama.chat(
-        model="llama3.2",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        options={
-            "temperature":0
-        }
+    response = client.models.generate_content(
+        model="gemini-2.0-flash",
+        contents=prompt
     )
-
     st.subheader("Abbreviation Index")
-    st.markdown(response["message"]["content"])
+    st.markdown(response.text)
