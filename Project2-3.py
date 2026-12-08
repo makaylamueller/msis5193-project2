@@ -1,6 +1,6 @@
 from pypdf import PdfReader
 import streamlit as st
-import ollama
+from google import genai
 import re
 
 st.title("Abbreviation Index Generator")
